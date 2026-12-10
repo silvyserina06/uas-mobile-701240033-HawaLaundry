@@ -7,8 +7,13 @@ import 'providers/pesanan_provider.dart';
 import 'providers/pembayaran_provider.dart';
 import 'providers/pengeluaran_provider.dart';
 import 'screens/dashboard_screen.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initializeDateFormatting('id_ID', null);
+
   runApp(const HawaLaundryApp());
 }
 
