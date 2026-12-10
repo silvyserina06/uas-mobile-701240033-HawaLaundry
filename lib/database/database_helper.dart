@@ -1,3 +1,4 @@
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
@@ -9,7 +10,9 @@ class DatabaseHelper {
   DatabaseHelper._init();
 
   Future<Database> get database async {
-    if (_database != null) return _database!;
+    if (_database != null && _database!.isOpen) {
+      return _database!;
+    }
 
     _database = await _initDB('hawalaundry.db');
     return _database!;
@@ -22,12 +25,17 @@ class DatabaseHelper {
     return await openDatabase(
       path,
       version: 1,
+
+      // Aktifkan foreign key setiap koneksi dibuka.
+      onConfigure: (db) async {
+        await db.execute('PRAGMA foreign_keys = ON');
+      },
+
       onCreate: _createDB,
     );
   }
 
   Future<void> _createDB(Database db, int version) async {
-    // Tabel pelanggan
     await db.execute('''
       CREATE TABLE pelanggan (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,7 +45,6 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabel pesanan
     await db.execute('''
       CREATE TABLE pesanan (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -53,7 +60,6 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabel detail pesanan
     await db.execute('''
       CREATE TABLE detail_pesanan (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -73,7 +79,6 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabel pembayaran
     await db.execute('''
       CREATE TABLE pembayaran (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -87,7 +92,6 @@ class DatabaseHelper {
       )
     ''');
 
-    // Tabel pengeluaran
     await db.execute('''
       CREATE TABLE pengeluaran (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -96,14 +100,13 @@ class DatabaseHelper {
         nominal REAL NOT NULL
       )
     ''');
-
-    // Mengaktifkan foreign key
-    await db.execute('PRAGMA foreign_keys = ON');
   }
 
   Future<void> close() async {
-    final db = await database;
-    await db.close();
+    if (_database != null && _database!.isOpen) {
+      await _database!.close();
+    }
+
     _database = null;
   }
 }

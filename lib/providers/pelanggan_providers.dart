@@ -1,5 +1,6 @@
 
 import 'package:flutter/foundation.dart';
+
 import '../database/database_helper.dart';
 import '../models/pelanggan.dart';
 
@@ -30,50 +31,68 @@ class PelangganProvider extends ChangeNotifier {
           .toList();
     } catch (e) {
       debugPrint('Gagal mengambil data pelanggan: $e');
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
-
-    _isLoading = false;
-    notifyListeners();
   }
 
-  // Menambahkan pelanggan
+  // Menambahkan pelanggan ke database
   Future<void> tambahPelanggan(Pelanggan pelanggan) async {
-    final db = await _dbHelper.database;
+    try {
+      final db = await _dbHelper.database;
 
-    await db.insert(
-      'pelanggan',
-      pelanggan.toMap(),
-    );
+      await db.insert(
+        'pelanggan',
+        pelanggan.toMap(),
+      );
 
-    await loadPelanggan();
+      debugPrint('Pelanggan berhasil ditambahkan');
+    } catch (e) {
+      debugPrint('Gagal menambahkan pelanggan: $e');
+      rethrow;
+    }
   }
 
   // Mengubah data pelanggan
   Future<void> ubahPelanggan(Pelanggan pelanggan) async {
-    if (pelanggan.id == null) return;
+    try {
+      if (pelanggan.id == null) {
+        throw Exception('ID pelanggan tidak ditemukan');
+      }
 
-    final db = await _dbHelper.database;
+      final db = await _dbHelper.database;
 
-    await db.update(
-      'pelanggan',
-      pelanggan.toMap(),
-      where: 'id = ?',
-      whereArgs: [pelanggan.id],
-    );
+      await db.update(
+        'pelanggan',
+        pelanggan.toMap(),
+        where: 'id = ?',
+        whereArgs: [pelanggan.id],
+      );
 
-    await loadPelanggan();
+      debugPrint('Data pelanggan berhasil diperbarui');
+    } catch (e) {
+      debugPrint('Gagal mengubah pelanggan: $e');
+      rethrow;
+    }
   }
 
   // Menghapus pelanggan
   Future<void> hapusPelanggan(int id) async {
-    final db = await _dbHelper.database;
+    try {
+      final db = await _dbHelper.database;
 
-    await db.delete(
-      'pelanggan',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+      await db.delete(
+        'pelanggan',
+        where: 'id = ?',
+        whereArgs: [id],
+      );
 
-    await loadPelanggan();
+      debugPrint('Pelanggan berhasil dihapus');
+    } catch (e) {
+      debugPrint('Gagal menghapus pelanggan: $e');
+      rethrow;
+    }
   }
 }

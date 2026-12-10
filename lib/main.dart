@@ -6,8 +6,9 @@ import 'providers/pelanggan_providers.dart';
 import 'providers/pesanan_provider.dart';
 import 'providers/pembayaran_provider.dart';
 import 'providers/pengeluaran_provider.dart';
-import 'screens/dashboard_screen.dart';
+
 import 'package:intl/date_symbol_data_local.dart';
+import 'screens/main_navigation_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,7 +65,7 @@ class HawaLaundryApp extends StatelessWidget {
             ),
           ),
         ),
-        home: const DashboardScreen(),
+       home: const MainNavigationScreen(),
       ),
     );
   }
