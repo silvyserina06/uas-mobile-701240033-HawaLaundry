@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import 'dashboard_screen.dart';
+import 'pesanan_screen.dart';
 import 'pelanggan_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
@@ -18,16 +19,10 @@ class _MainNavigationScreenState
 
   final List<Widget> _pages = [
     const DashboardScreen(),
-    const Center(
-      child: Text('Halaman Pesanan'),
-    ),
+    const PesananScreen(),
     const PelangganScreen(),
-    const Center(
-      child: Text('Halaman Keuangan'),
-    ),
-    const Center(
-      child: Text('Halaman Laporan'),
-    ),
+    const Center(child: Text('Halaman Keuangan')),
+    const Center(child: Text('Halaman Laporan')),
   ];
 
   @override

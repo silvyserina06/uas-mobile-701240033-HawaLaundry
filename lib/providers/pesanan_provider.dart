@@ -1,5 +1,6 @@
 
 import 'package:flutter/foundation.dart';
+
 import '../database/database_helper.dart';
 import '../models/pesanan.dart';
 import '../models/detail_pesanan.dart';
@@ -13,7 +14,8 @@ class PesananProvider extends ChangeNotifier {
   List<Pesanan> get daftarPesanan => _daftarPesanan;
   bool get isLoading => _isLoading;
 
-  // Mengambil semua pesanan
+  // Mengambil semua pesanan.
+  // ID terbesar ditampilkan paling atas (pesanan terbaru).
   Future<void> loadPesanan() async {
     _isLoading = true;
     notifyListeners();
@@ -23,7 +25,7 @@ class PesananProvider extends ChangeNotifier {
 
       final hasil = await db.query(
         'pesanan',
-        orderBy: 'tanggal_masuk DESC',
+        orderBy: 'id DESC',
       );
 
       _daftarPesanan = hasil
@@ -31,14 +33,16 @@ class PesananProvider extends ChangeNotifier {
           .toList();
     } catch (e) {
       debugPrint('Gagal mengambil pesanan: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
-
-    _isLoading = false;
-    notifyListeners();
   }
 
-  // Mengambil detail dari satu pesanan
-  Future<List<DetailPesanan>> loadDetailPesanan(int pesananId) async {
+  // Mengambil detail dari satu pesanan.
+  Future<List<DetailPesanan>> loadDetailPesanan(
+    int pesananId,
+  ) async {
     final db = await _dbHelper.database;
 
     final hasil = await db.query(
@@ -52,7 +56,7 @@ class PesananProvider extends ChangeNotifier {
         .toList();
   }
 
-  // Menambahkan pesanan beserta detailnya
+  // Menambahkan pesanan beserta detailnya.
   Future<void> tambahPesanan(
     Pesanan pesanan,
     List<DetailPesanan> daftarDetail,
@@ -70,14 +74,17 @@ class PesananProvider extends ChangeNotifier {
           ..remove('id')
           ..['pesanan_id'] = pesananId;
 
-        await txn.insert('detail_pesanan', dataDetail);
+        await txn.insert(
+          'detail_pesanan',
+          dataDetail,
+        );
       }
     });
 
     await loadPesanan();
   }
 
-  // Mengubah data pesanan beserta detailnya
+  // Mengubah pesanan beserta detailnya.
   Future<void> ubahPesanan(
     Pesanan pesanan,
     List<DetailPesanan> daftarDetail,
@@ -105,14 +112,17 @@ class PesananProvider extends ChangeNotifier {
           ..remove('id')
           ..['pesanan_id'] = pesanan.id;
 
-        await txn.insert('detail_pesanan', dataDetail);
+        await txn.insert(
+          'detail_pesanan',
+          dataDetail,
+        );
       }
     });
 
     await loadPesanan();
   }
 
-  // Menghapus pesanan
+  // Menghapus pesanan.
   Future<void> hapusPesanan(int id) async {
     final db = await _dbHelper.database;
 
@@ -133,7 +143,7 @@ class PesananProvider extends ChangeNotifier {
     await loadPesanan();
   }
 
-  // Mengubah status pesanan
+  // Mengubah status pesanan.
   Future<void> ubahStatusPesanan(
     int id,
     String status,
