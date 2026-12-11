@@ -128,12 +128,13 @@ class _PesananScreenState extends State<PesananScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF5F8),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: pink,
+        foregroundColor: Colors.white,
         elevation: 0,
-        title: Text(
+        title: const Text(
           'Data Pesanan',
           style: TextStyle(
-            color: pink,
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -161,7 +162,6 @@ class _PesananScreenState extends State<PesananScreen> {
               ),
             ),
           ),
-
           SizedBox(
             height: 45,
             child: ListView(
@@ -175,9 +175,7 @@ class _PesananScreenState extends State<PesananScreen> {
               ],
             ),
           ),
-
           const SizedBox(height: 12),
-
           Expanded(
             child: pesananProvider.isLoading
                 ? const Center(
@@ -622,11 +620,15 @@ class _FormTambahPesananScreenState
     return Scaffold(
       backgroundColor: const Color(0xFFFFF5F8),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: pink,
+        backgroundColor: pink,
+        foregroundColor: Colors.white,
+        elevation: 0,
         title: const Text(
           'Tambah Pesanan',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       body: Form(
@@ -664,15 +666,11 @@ class _FormTambahPesananScreenState
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             _judulBagian('Detail Laundry'),
-
             ...List.generate(_daftarItem.length, (index) {
               return _kartuItem(index);
             }),
-
             OutlinedButton.icon(
               onPressed: _tambahItem,
               icon: const Icon(Icons.add),
@@ -683,11 +681,8 @@ class _FormTambahPesananScreenState
                 padding: const EdgeInsets.all(14),
               ),
             ),
-
             const SizedBox(height: 20),
-
             _judulBagian('Tanggal Pesanan'),
-
             Card(
               color: Colors.white,
               child: Column(
@@ -720,11 +715,8 @@ class _FormTambahPesananScreenState
                 ],
               ),
             ),
-
             const SizedBox(height: 20),
-
             _judulBagian('Catatan Tambahan'),
-
             TextFormField(
               controller: _catatanController,
               maxLines: 3,
@@ -737,9 +729,7 @@ class _FormTambahPesananScreenState
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             Card(
               color: Colors.white,
               child: Padding(
@@ -769,9 +759,7 @@ class _FormTambahPesananScreenState
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             SizedBox(
               height: 52,
               child: ElevatedButton.icon(
@@ -798,7 +786,6 @@ class _FormTambahPesananScreenState
                 ),
               ),
             ),
-
             const SizedBox(height: 30),
           ],
         ),
@@ -855,7 +842,6 @@ class _FormTambahPesananScreenState
                   ),
               ],
             ),
-
             DropdownButtonFormField<String>(
               initialValue: item.kategori,
               decoration: const InputDecoration(
@@ -883,9 +869,7 @@ class _FormTambahPesananScreenState
                 });
               },
             ),
-
             const SizedBox(height: 12),
-
             if (item.kategori == 'Kiloan') ...[
               DropdownButtonFormField<String>(
                 initialValue: item.jenisLayanan,
@@ -913,7 +897,7 @@ class _FormTambahPesananScreenState
                   });
                 },
               ),
-
+              const SizedBox(height: 12),
               DropdownButtonFormField<String>(
                 initialValue: item.jenisPengerjaan,
                 decoration: const InputDecoration(
@@ -924,10 +908,6 @@ class _FormTambahPesananScreenState
                     value: 'Reguler',
                     child: Text('Reguler (±3 hari)'),
                   ),
-                  DropdownMenuItem(
-                    value: 'Express',
-                    child: Text('Express (±1 hari)'),
-                  ),
                 ],
                 onChanged: (value) {
                   if (value == null) return;
@@ -936,9 +916,7 @@ class _FormTambahPesananScreenState
                   });
                 },
               ),
-
               const SizedBox(height: 12),
-
               TextFormField(
                 controller: item.beratController,
                 keyboardType:
@@ -994,7 +972,6 @@ class _FormTambahPesananScreenState
                   });
                 },
               ),
-
               if (item.jenisBarang == 'Boneka')
                 DropdownButtonFormField<String>(
                   initialValue: item.ukuran,
@@ -1022,9 +999,7 @@ class _FormTambahPesananScreenState
                     });
                   },
                 ),
-
               const SizedBox(height: 12),
-
               TextFormField(
                 controller: item.jumlahController,
                 keyboardType: TextInputType.number,
@@ -1043,9 +1018,7 @@ class _FormTambahPesananScreenState
                 },
               ),
             ],
-
             const SizedBox(height: 12),
-
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(12),
@@ -1110,10 +1083,6 @@ class _ItemLaundry {
 
   double get hargaSatuan {
     if (kategori == 'Kiloan') {
-      if (jenisPengerjaan == 'Express') {
-        return 8000;
-      }
-
       switch (jenisLayanan) {
         case 'Cuci Setrika':
           return 7000;

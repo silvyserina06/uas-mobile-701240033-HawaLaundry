@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
@@ -663,13 +664,22 @@ class _DetailPesananScreenState extends State<DetailPesananScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF5F8),
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: pink,
+        backgroundColor: pink,
+        foregroundColor: Colors.white,
+        elevation: 0,
         title: const Text(
           'Detail Pesanan',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         actions: [
+          IconButton(
+            onPressed: _lihatNota,
+            tooltip: 'Nota Digital',
+            icon: const Icon(Icons.receipt_long_outlined),
+          ),
           IconButton(
             onPressed: _hapusPesanan,
             tooltip: 'Hapus Pesanan',
@@ -742,25 +752,6 @@ class _DetailPesananScreenState extends State<DetailPesananScreen> {
             _rincianLaundry(),
             _judulBagian('Riwayat Pembayaran'),
             _riwayatPembayaran(),
-
-            // Tombol Nota Digital dipindahkan ke bagian paling bawah.
-            const SizedBox(height: 4),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _lihatNota,
-                icon: const Icon(Icons.receipt_long_outlined),
-                label: const Text('Lihat Nota Digital'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: pink,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-            ),
             const SizedBox(height: 20),
           ],
         ),
