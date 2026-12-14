@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'pesanan_screen.dart';
 import 'pelanggan_screen.dart';
+import 'keuangan_screen.dart';
+import 'laporan_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
@@ -21,8 +23,8 @@ class _MainNavigationScreenState
     const DashboardScreen(),
     const PesananScreen(),
     const PelangganScreen(),
-    const Center(child: Text('Halaman Keuangan')),
-    const Center(child: Text('Halaman Laporan')),
+    const KeuanganScreen(),
+    const LaporanScreen(),
   ];
 
   @override
